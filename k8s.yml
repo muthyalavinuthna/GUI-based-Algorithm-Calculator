@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-calculator-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: java-calculator
+  template:
+    metadata:
+      labels:
+        app: java-calculator
+    spec:
+      containers:
+      - name: java-calculator
+        image: your-dockerhub-username/java-calculator:latest
+        ports:
+        - containerPort: 8080
+--- 
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-calculator-service
+spec:
+  type: ClusterIP
+  selector:
+    app: java-calculator
+  ports:
+    - port: 80
+      targetPort: 8080
